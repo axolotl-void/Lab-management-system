@@ -1,0 +1,28 @@
+{
+  "setpoint": 16,
+  "swing": true,
+  "fan": "on",
+  "units": {
+    "AC01": {
+      "power": "OFF",
+      "temp": 16,
+      "mode": "cool"
+    },
+    "AC02": {
+      "power": "OFF",
+      "temp": 24,
+      "mode": "cool"
+    },
+    "AC03": {
+      "power": "OFF",
+      "temp": 24,
+      "mode": "cool"
+    },
+    "AC04": {
+      "power": "OFF",
+      "temp": 24,
+      "mode": "cool"
+    }
+  },
+  "updated_at": 1763309198.509261
+}

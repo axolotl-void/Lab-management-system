@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab Management</title>
+
+    <link href="/static/style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <body>
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="loader-box">
+      <div class="loader-icon">
+        <!-- Kepala robot -->
+        <div class="robot-head">
+          <div class="robot-eyes">
+            <span></span>
+            <span></span>
+          </div>
+          <div class="robot-mouth"></div>
+        </div>
+        <!-- Gear berputar -->
+        <div class="gear gear-left"></div>
+        <div class="gear gear-right"></div>
+      </div>
+
+      <div class="loader-text">
+        <span class="main-text">Menyiapkan Lab CBT...</span>
+        <span class="sub-text">Sinkronisasi PC & IoT lab</span>
+      </div>
+    </div>
+  </div>
+  <!-- END PRELOADER -->
+
+  <div class="container">
+    <!-- sisa konten kamu (topbar, legend, dst)… -->
+
+    <div class="container">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="brand">
+          <i class="fa-solid fa-flask"></i>
+          <h1>LAB CBT MANAGEMENT</h1>
+        </div>
+        <div class="stats">
+          <div class="chip total-usage">
+            <i class="fa-solid fa-wifi"></i> Total:
+            <span id="totalNetworkUsage">0 B/s</span>
+          </div>
+          <div class="chip on">
+            <i class="fa-solid fa-desktop"></i> ON: <span id="onCount">0</span>
+          </div>
+          <div class="chip off">
+            <i class="fa-solid fa-desktop"></i> OFF:
+            <span id="offCount">0</span>
+          </div>
+          <div id="serverBadge" class="badge offline">
+            <span class="dot"></span><span id="serverText">Server Offline</span>
+          </div>
+          <!-- chip AC (button) -->
+          <button id="acBtn" class="chip ac">
+            <i class="fa-solid fa-snowflake"></i>
+            <span id="acChipText">AC: —</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Legend & actions -->
+      <section class="legend">
+        <div class="left">
+          <span class="pill on"><span class="dot"></span> Aktif</span>
+          <span class="pill off"><span class="dot"></span> Tidak Aktif</span>
+          <span class="pill warn"><span class="dot"></span> Delay</span>
+        </div>
+        <div class="right">
+          <button id="shutdownAllBtn" class="danger">
+            <i class="fa-solid fa-power-off"></i> Matikan Semua
+          </button>
+
+          <!-- Tombol Berbagi Layar (baru) -->
+          <button id="shareBtn" class="ghost">
+            <i class="fa-solid fa-display"></i> Berbagi Layar
+          </button>
+
+          <button id="refreshBtn" class="ghost">
+            <i class="fa-solid fa-rotate-right"></i> Refresh
+          </button>
+          <span id="lastUpdate" class="muted">—</span>
+        </div>
+      </section>
+
+      <!-- Toolbar filter & search -->
+      <section class="toolbar">
+        <div class="filters">
+          <button class="fchip" data-filter="ALL">Semua</button>
+          <button class="fchip" data-filter="ON">ON</button>
+          <button class="fchip" data-filter="DELAY">Delay</button>
+          <button class="fchip" data-filter="OFF">OFF</button>
+        </div>
+        <div class="searchbox">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" placeholder="Cari PC (mis. PC12)" />
+        </div>
+      </section>
+
+      <!-- Grid -->
+      <main>
+        <div id="grid" class="pc-grid"></div>
+        <div class="pagination-container">
+          <button
+            id="prevPageBtn"
+            class="page-arrow"
+            title="Halaman Sebelumnya"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div id="paginationDots" class="pagination-dots"></div>
+          <button
+            id="nextPageBtn"
+            class="page-arrow"
+            title="Halaman Berikutnya"
+          >
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <small>© Prodi Ilkom — Dashboard IoT Lab</small>
+      </footer>
+    </div>
+
+    <!-- Drawer Detail PC -->
+    <div id="drawer" class="drawer">
+      <div class="drawer-card">
+        <button id="drawerClose" class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 id="drawerTitle">Detail PC</h3>
+
+        <div class="detail-grid">
+          <div><span>PC ID : </span><strong id="d_pcid">—</strong></div>
+          <div><span>Status : </span><strong id="d_status">—</strong></div>
+          <div class="full-width">
+            <span>Waktu Hidup : </span><strong id="d_uptime">—</strong>
+          </div>
+          <div class="full-width">
+            <button id="specBtn" class="spec-btn">
+              <i class="fa-solid fa-microchip"></i> Spesifikasi
+            </button>
+          </div>
+        </div>
+
+        <div class="meters">
+          <div class="meter">
+            <div class="label">CPU <span id="d_cpu_val">0%</span></div>
+            <div class="bar"><div id="d_cpu" class="fill"></div></div>
+          </div>
+          <div class="meter">
+            <div class="label">RAM <span id="d_ram_val">0%</span></div>
+            <div class="bar"><div id="d_ram" class="fill"></div></div>
+          </div>
+        </div>
+
+        <div class="detail-grid net-meter">
+          <div>
+            <span>Download : </span><strong id="d_net_down_val">0 B/s</strong>
+          </div>
+          <div>
+            <span>Upload : </span><strong id="d_net_up_val">0 B/s</strong>
+          </div>
+        </div>
+
+        <div class="remote-actions">
+          <h4>Aksi Jarak Jauh</h4>
+          <div class="action-buttons">
+            <button id="restartBtn" class="action-btn restart">
+              <i class="fa-solid fa-arrows-rotate"></i> Restart
+            </button>
+            <button id="shutdownBtn" class="action-btn shutdown">
+              <i class="fa-solid fa-power-off"></i> Shutdown
+            </button>
+            <button id="activityBtn" class="action-btn ghost">
+              <i class="fa-solid fa-list"></i> Aktivitas
+            </button>
+          </div>
+        </div>
+
+        <div id="activityDrawer" class="spec-drawer">
+          <div class="spec-title">
+            <i class="fa-solid fa-bolt"></i> Aktivitas Aplikasi
+          </div>
+          <div id="appsContainer" class="apps-grid"></div>
+          <div id="fgHint" class="fg-hint"></div>
+        </div>
+
+        <!-- Spesifikasi -->
+        <div id="specDrawer" class="spec-drawer">
+          <h4><i class="fa-solid fa-list-check"></i> Spesifikasi Hardware</h4>
+          <div class="spec-grid">
+            <div>Sistem Operasi</div>
+            <strong id="s_os">...</strong>
+            <div>Nama PC</div>
+            <strong id="s_pc_name">...</strong>
+            <div>Processor</div>
+            <strong id="s_cpu">...</strong>
+            <div>Graphics</div>
+            <strong id="s_gpu">...</strong>
+            <div>RAM Terpasang</div>
+            <strong id="s_ram_total">...</strong>
+          </div>
+          <div class="partitions-list">
+            <h4><i class="fa-solid fa-hard-drive"></i> Partisi Disk</h4>
+            <div id="s_partitions" class="spec-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal konfirmasi (aksi per-PC) dengan PIN -->
+    <div id="confirmModal" class="drawer">
+      <div class="drawer-card confirm-modal">
+        <h3 id="confirmTitle">Konfirmasi Aksi</h3>
+        <p id="confirmText">Apakah Anda yakin ingin melanjutkan?</p>
+
+        <!-- Input PIN -->
+        <div style="margin: 10px 0">
+          <label for="pinInput" style="font-size: 12px; color: #a7b0c2"
+            >Masukkan PIN</label
+          >
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="••••"
+            style="
+              width: 100%;
+              padding: 8px 10px;
+              border-radius: 8px;
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              background: #1e2236;
+              color: #e9ecf1;
+            "
+          />
+        </div>
+
+        <div class="confirm-buttons">
+          <button id="confirmCancel" class="ghost">Batal</button>
+          <button id="confirmOk" class="action-btn">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skeleton -->
+    <template id="card-skeleton">
+      <div class="pc-card skeleton">
+        <div class="row">
+          <div class="icon shimmer"></div>
+          <div class="title shimmer"></div>
+        </div>
+        <div class="tags">
+          <span class="tag shimmer"></span>
+          <span class="tag shimmer"></span>
+          <span class="tag shimmer"></span>
+        </div>
+      </div>
+    </template>
+
+    <!-- AC Drawer -->
+    <div id="acDrawer" class="drawer">
+      <div class="drawer-card">
+        <button id="acClose" class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="ac-title">
+          <i class="fa-solid fa-snowflake"></i> Kontrol AC Lab
+        </h3>
+
+        <!-- PIN AC -->
+        <div style="margin: 6px 0 12px 0">
+          <label for="acPinInput" style="font-size: 12px; color: #a7b0c2">
+            PIN (wajib untuk aksi)
+          </label>
+          <input
+            id="acPinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="••••"
+            style="
+              width: 100%;
+              padding: 8px 10px;
+              border-radius: 8px;
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              background: #1e2236;
+              color: #e9ecf1;
+            "
+          />
+        </div>
+
+        <!-- Global controls -->
+        <div class="ac-controls">
+          <button id="acAllOn" class="action-btn">
+            <i class="fa-solid fa-power-off"></i> Nyalakan Semua
+          </button>
+          <button id="acAllOff" class="action-btn shutdown">
+            <i class="fa-solid fa-power-off"></i> Matikan Semua
+          </button>
+
+          <div class="ac-temp">
+            <span class="label">Suhu</span>
+            <div class="stepper">
+              <button id="tempDown" class="step">–</button>
+              <span id="acTemp" class="temp-val">24°C</span>
+              <button id="tempUp" class="step">+</button>
+            </div>
+          </div>
+
+          <div class="ac-toggles">
+            <button id="swingToggle" class="ghost">
+              <i class="fa-solid fa-arrows-up-down"></i> Swing
+            </button>
+            <button id="fanOn" class="ghost">
+              <i class="fa-solid fa-fan"></i> Fan ON
+            </button>
+            <button id="fanOff" class="ghost">
+              <i class="fa-solid fa-fan"></i> Fan OFF
+            </button>
+          </div>
+        </div>
+
+        <h4 class="ac-subtitle">Unit di Ruangan</h4>
+        <div id="acList" class="ac-list">
+          <!-- di-render dari JS: AC01..AC04 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Preload audio (biar nggak delay pas pertama kali diputar) -->
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        const preload = [
+          "info PC all of.mp3",
+          "AC 1.mp3",
+          "AC 2.mp3",
+          "AC 3.mp3",
+          "AC 4.mp3",
+          "AC all of.mp3",
+        ];
+
+        preload.forEach((name) => {
+          const a = new Audio(
+            `${window.location.origin}/static/audio/${encodeURIComponent(
+              name
+            )}`
+          );
+          a.preload = "auto";
+        });
+      });
+    </script>
+
+    <!-- Share Screen Drawer -->
+    <div id="shareDrawer" class="drawer">
+      <div class="drawer-card">
+        <button id="shareClose" class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3>
+          <i class="fa-solid fa-display"></i> Berbagi Layar Lab
+        </h3>
+
+        <div style="margin: 10px 0 14px 0">
+          <label for="shareSourceSelect" style="font-size: 12px; color: #a7b0c2">
+            PC Sumber (layar dosen / admin)
+          </label>
+          <select
+            id="shareSourceSelect"
+            style="
+              width: 100%;
+              padding: 8px 10px;
+              border-radius: 8px;
+              border: 1px solid rgba(255,255,255,0.12);
+              background: #1e2236;
+              color: #e9ecf1;
+            "
+          ></select>
+        </div>
+
+        <div style="margin: 10px 0">
+          <label style="font-size: 12px; color: #a7b0c2">
+            PC Tujuan (mahasiswa yang melihat layar)
+          </label>
+          <div id="shareTargets" class="share-targets">
+            <!-- checkbox PC akan di-render dari JS -->
+          </div>
+        </div>
+
+        <div class="confirm-buttons" style="margin-top: 14px">
+          <button id="shareStop" class="ghost">Hentikan</button>
+          <button id="shareStart" class="action-btn">
+            Mulai Berbagi
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- END Share Screen Drawer -->
+
+    <!-- JS utama -->
+    <!-- config & utilities -->
+    <script src="static/js/config.js"></script>
+    <script src="static/js/store.js"></script>
+    <script src="static/js/utils.js"></script>
+
+    <!-- modules -->
+    <script src="static/js/audio.js"></script>
+    <script src="static/js/loading.js"></script>
+    <script src="static/js/actions.js"></script>
+    <script src="static/js/drawer.js"></script>
+    <script src="static/js/activity.js"></script>
+    <script src="static/js/polling.js"></script>
+    <script src="static/js/render-grid.js"></script>
+
+    <!-- AC -->
+    <script src="static/js/api-ac.js"></script>
+
+    <!-- entrypoint -->
+    <script src="static/js/app.js"></script>
+    <!-- share screen -->
+<script src="static/js/share.js"></script>
+
+  </body>
+</html>

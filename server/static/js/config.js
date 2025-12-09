@@ -1,0 +1,91 @@
+;(function (App) {
+  const API_BASE = window.location.origin;
+
+  App.cfg = {
+    API_BASE,
+    API_STATUS: `${API_BASE}/api/status`,
+    API_ACTION: `${API_BASE}/api/action`,
+    API_AC_STATUS: `${API_BASE}/api/ac/status`,
+    API_AC_ACTION: `${API_BASE}/api/ac/action`,
+    API_AC_ACTION_BULK: `${API_BASE}/api/ac/action/bulk`,
+    TOTAL_SLOTS: 40,
+    PAGE_SIZE: 20,
+    REFRESH_MS: 3000,
+    FETCH_TIMEOUT_MS: 3500,
+  };
+
+  // DOM
+  App.dom = {
+    grid: document.getElementById("grid"),
+    onCount: document.getElementById("onCount"),
+    offCount: document.getElementById("offCount"),
+    totalNetworkUsage: document.getElementById("totalNetworkUsage"),
+    drawer: document.getElementById("drawer"),
+    drawerClose: document.getElementById("drawerClose"),
+    specBtn: document.getElementById("specBtn"),
+    specDrawer: document.getElementById("specDrawer"),
+    restartBtn: document.getElementById("restartBtn"),
+    shutdownBtn: document.getElementById("shutdownBtn"),
+    confirmModal: document.getElementById("confirmModal"),
+    confirmTitle: document.getElementById("confirmTitle"),
+    confirmText: document.getElementById("confirmText"),
+    confirmOk: document.getElementById("confirmOk"),
+    confirmCancel: document.getElementById("confirmCancel"),
+    pinInput: document.getElementById("pinInput"),
+    d: {
+      pcid: document.getElementById('d_pcid'),
+      status: document.getElementById('d_status'),
+      uptime: document.getElementById('d_uptime'),
+      cpuVal: document.getElementById('d_cpu_val'),
+      cpuBar: document.getElementById('d_cpu'),
+      ramVal: document.getElementById('d_ram_val'),
+      ramBar: document.getElementById('d_ram'),
+      netDown: document.getElementById('d_net_down_val'),
+      netUp: document.getElementById('d_net_up_val'),
+      title: document.getElementById('drawerTitle'),
+      s_os: document.getElementById('s_os'),
+      s_pc_name: document.getElementById('s_pc_name'),
+      s_cpu: document.getElementById('s_cpu'),
+      s_gpu: document.getElementById('s_gpu'),
+      s_ram_total: document.getElementById('s_ram_total'),
+      s_partitions: document.getElementById('s_partitions'),
+    },
+    prevPageBtn: document.getElementById('prevPageBtn'),
+    nextPageBtn: document.getElementById('nextPageBtn'),
+    paginationDots: document.getElementById('paginationDots'),
+    serverBadge: document.getElementById('serverBadge'),
+    serverText: document.getElementById('serverText'),
+    lastUpdate: document.getElementById('lastUpdate'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    shutdownAllBtn: document.getElementById('shutdownAllBtn'),
+
+    // AC
+    acBtn: document.getElementById('acBtn'),
+    acChipText: document.getElementById('acChipText'),
+    acDrawer: document.getElementById('acDrawer'),
+    acClose: document.getElementById('acClose'),
+    acPinInput: document.getElementById('acPinInput'),
+    acTemp: document.getElementById('acTemp'),
+    tempUp: document.getElementById('tempUp'),
+    tempDown: document.getElementById('tempDown'),
+    swingToggle: document.getElementById('swingToggle'),
+    fanOn: document.getElementById('fanOn'),
+    fanOff: document.getElementById('fanOff'),
+    acAllOn: document.getElementById('acAllOn'),
+    acAllOff: document.getElementById('acAllOff'),
+    acList: document.getElementById('acList'),
+
+    // Aktivitas
+    activityBtn: document.getElementById('activityBtn'),
+    activityDrawer: document.getElementById('activityDrawer'),
+    appsContainer: document.getElementById('appsContainer'),
+    fgHint: document.getElementById('fgHint'),
+
+    shareBtn: document.getElementById('shareBtn'),
+stopShareBtn: document.getElementById('stopShareBtn'),
+screenOverlay: document.getElementById('screenOverlay'),
+screenClose: document.getElementById('screenClose'),
+screenCanvas: document.getElementById('screenCanvas'),
+
+  };
+})(window.App = window.App || {});
